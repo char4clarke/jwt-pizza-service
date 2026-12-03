@@ -45,6 +45,10 @@ userRouter.put(
       return res.status(403).json({ message: 'unauthorized' });
     }
 
+    if (password !== undefined && password !== '' &&
+        (typeof password !== 'string' || password.length < 8)) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters long' });
+    }
     const updatedUser = await DB.updateUser(userId, name, email, password);
     const auth = await setAuth(updatedUser);
     res.json({ user: updatedUser, token: auth });
